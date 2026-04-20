@@ -1,0 +1,1332 @@
+<!DOCTYPE html><html lang="en"><head>
+
+
+
+
+
+
+
+
+<meta charset="utf-8">
+<title>BioQuant IQ — Proposal for Teva Pharmaceuticals</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4EFE4;
+    --paper-2:#EAE3D3;
+    --ink:#121212;
+    --ink-2:#2E2E2E;
+    --ink-3:#6B6B6B;
+    --rule:#1212121A;
+    --rule-2:#12121233;
+    --forest:#0E3A2B;
+    --forest-2:#0A2D21;
+    --leaf:#4AA373;
+    --page-w: 210mm;
+    --page-h: 297mm;
+    --mx: 20mm;
+    --my: 17mm;
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:#1a1d1b;
+    font-family:"Newsreader", Georgia, "Times New Roman", serif;
+    color:var(--ink-2);
+    font-size: 10pt;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    padding: 28px 0 60px;
+    font-feature-settings: "liga","calt","onum";
+  }
+
+  .doc{ display:flex; flex-direction:column; align-items:center; gap: 18px; }
+
+  .page{
+    width: var(--page-w); height: var(--page-h);
+    background: var(--paper); color: var(--ink-2);
+    position: relative; overflow: hidden;
+    box-shadow: 0 30px 60px -30px rgba(0,0,0,.55), 0 6px 18px -10px rgba(0,0,0,.4);
+    padding: var(--my) var(--mx);
+    display:flex; flex-direction:column;
+  }
+
+  p{ margin: 0 0 .9em; color: var(--ink-2); }
+  h1,h2,h3,h4{ color:var(--ink); font-weight:500; margin:0;
+    font-family:"Newsreader", serif; letter-spacing: -.005em;}
+  em{ font-style: italic; color: var(--forest);}
+  strong{ font-weight:600; color: var(--ink); }
+  a{ color: var(--leaf); text-decoration: none;}
+
+  /* ---- Running chrome (single serif family, italic) ---- */
+  .running-top, .running-bot{
+    position:absolute; left: var(--mx); right: var(--mx);
+    display:flex; justify-content:space-between; align-items:baseline;
+    font-family:"Newsreader", serif; font-size: 9pt;
+    color: var(--ink-3); font-style: italic;
+    letter-spacing: .01em;
+  }
+  .running-top{ top: 12mm; }
+  .running-bot{ bottom: 12mm; }
+  .running-top .mark, .running-bot .folio{ color:var(--forest); font-style: normal; font-weight: 500;}
+  .running-bot .folio .sep{ color: var(--ink-3); margin: 0 .3em; font-weight:400;}
+
+  /* ---- Wordmark ---- */
+  .wordmark{ display:flex; align-items:center; gap: 10px; }
+  .wordmark .logo{
+    width: 26px; height: 26px; border-radius: 50%;
+    background-image: url('assets/logo.jpeg');
+    background-size: cover; background-position:center;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.08);
+  }
+  .wordmark.on-dark .logo{ box-shadow: 0 0 0 1px rgba(255,255,255,.1);}
+  .wordmark .name{
+    font-family:"Newsreader", serif; font-size: 14pt; color: var(--forest);
+    font-weight: 500; letter-spacing: 0;
+  }
+  .wordmark .name em{ font-style:italic; color: var(--leaf); font-weight:400; }
+  .wordmark.on-dark .name{ color: #fff; }
+  .wordmark.on-dark .name em{ color: var(--leaf); }
+
+  /* ============================================================
+     PAGE 1 — COVER (solid green, editorial photo-top composition)
+     ============================================================ */
+  .cover{
+    background: var(--forest); color: #F4EFE4;
+    padding: 0; position: relative; overflow: hidden;
+    display:flex; flex-direction:column;
+  }
+  .cover .wordmark .name{ color: #fff;}
+  .cover .wordmark .logo{ box-shadow: 0 0 0 1px rgba(255,255,255,.25);}
+
+  .cover-top{
+    padding: 14mm var(--mx) 0;
+    display:flex; justify-content:space-between; align-items:flex-start;
+  }
+  .cover-filed{
+    font-family:"Newsreader", serif; font-style: italic;
+    font-size: 9pt; color: rgba(244,239,228,.7);
+    text-align:right; line-height: 1.75;
+  }
+  .cover-filed .v{ color: #fff; font-style: normal; font-weight: 500;}
+
+  /* big, bleeding photo — full width, natural 3:2 ratio, uncropped */
+  .cover-photo{
+    margin-top: 10mm;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    position: relative;
+    background: #081a13;
+  }
+  .cover-photo img{
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center 35%;
+    display:block;
+  }
+  .cover-photo::after{
+    content:""; position:absolute; inset:0;
+    background: linear-gradient(180deg, rgba(14,58,43,0) 55%, rgba(14,58,43,.5) 100%);
+    pointer-events:none;
+  }
+  .cover-photo .caption{
+    position:absolute; left: var(--mx); right: var(--mx); bottom: 5mm;
+    display:flex; justify-content:space-between;
+    font-family:"Newsreader", serif; font-style: italic;
+    font-size: 8.5pt; color: rgba(244,239,228,.85);
+    z-index: 2;
+  }
+  .cover-photo .caption em{ color: var(--leaf); font-style: italic; font-weight: 500; margin-right: .35em; }
+
+  .cover-main{
+    padding: 10mm var(--mx) 0;
+    flex: 1;
+    display:flex; flex-direction:column;
+  }
+  .cover-eyebrow{
+    font-family:"Newsreader", serif; font-style: italic;
+    font-size: 10.5pt; color: var(--leaf);
+    margin-bottom: 5mm;
+  }
+  .cover-eyebrow::before{
+    content:""; display:inline-block; width: 24px; height:1px;
+    background: var(--leaf); vertical-align: middle; margin-right: 10px;
+    transform: translateY(-3px);
+  }
+  .cover-client{
+    font-family:"Newsreader", serif; font-weight: 400;
+    font-size: 48pt; line-height: .95; letter-spacing: -.025em;
+    color: #fff;
+  }
+  .cover-client .sub{
+    display:block; font-size: 14pt; line-height:1.15;
+    color: rgba(244,239,228,.85); font-weight: 400;
+    margin-top: 3mm; letter-spacing: -.005em;
+    font-style: italic;
+  }
+  .cover-rule{ width: 40mm; height: 1px; background: var(--leaf); margin: 6mm 0 5mm; }
+  .cover-title{
+    font-family:"Newsreader", serif; font-size: 13.5pt;
+    line-height: 1.35; color: rgba(244,239,228,.92);
+    font-weight: 400; max-width: 150mm;
+  }
+  .cover-title em{ color: var(--leaf); font-style: italic; }
+
+  .cover-bottom{
+    margin-top: auto;
+    padding: 5mm var(--mx) 14mm;
+    border-top: 1px solid rgba(255,255,255,.22);
+    display:flex; justify-content: space-between; align-items: flex-start;
+    gap: 8mm;
+    font-family:"Newsreader", serif;
+    font-size: 8.5pt; line-height: 1.65;
+    color: rgba(244,239,228,.78);
+  }
+  .cover-bottom > *{ flex: 0 0 auto; }
+  .cover-bottom > *:nth-child(1){ text-align: left; }
+  .cover-bottom > *:nth-child(2){ text-align: center; }
+  .cover-bottom > *:nth-child(3){ text-align: right; }
+  .cover-bottom .k{
+    display:block; font-style: italic; color: var(--leaf);
+    font-size: 8.5pt; margin-bottom: 2mm;
+  }
+  .cover-bottom .v{
+    display:block; color: #fff; font-weight: 500;
+    font-size: 10pt; margin-bottom: 1mm;
+  }
+
+  /* ============================================================
+     INTERIOR: SECTION HEADER
+     ============================================================ */
+  .section-head{
+    display:grid; grid-template-columns: 26mm 1fr auto;
+    align-items:baseline; gap: 6mm;
+    padding-bottom: 4mm; border-bottom: 1px solid var(--forest);
+    margin-bottom: 7mm;
+  }
+  .section-num{
+    font-family:"Newsreader", serif; font-style: italic; font-weight: 300;
+    font-size: 30pt; color: var(--forest); line-height: 1;
+  }
+  .section-title{
+    font-family:"Newsreader", serif; font-weight: 400;
+    font-size: 20pt; line-height: 1.1; letter-spacing: -.01em; color: var(--ink);
+  }
+  .section-kicker{
+    font-family:"Newsreader", serif; font-style: italic;
+    font-size: 9pt; color: var(--ink-3); padding-bottom: 4px;
+  }
+  .section-kicker-lead{
+    font-family:"Newsreader", serif; font-style: italic;
+    font-size: 11pt; color: var(--forest); margin-bottom: 4mm;
+  }
+  .section-kicker-lead::before{
+    content:""; display:inline-block; width: 18px; height: 1px;
+    background: var(--leaf); vertical-align: middle;
+    margin-right: 10px; transform: translateY(-3px);
+  }
+
+  /* ============================================================
+     PAGE 2 — LETTER
+     ============================================================ */
+  .letter-head{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    margin-top: 2mm; margin-bottom: 7mm;
+  }
+  .letter-meta-right{
+    font-family:"Newsreader", serif; font-style: italic;
+    font-size: 9pt; color:var(--ink-3);
+    text-align:right; line-height:1.7;
+  }
+  .letter-meta-right .v{ color: var(--forest); font-style: normal; font-weight:500;}
+
+  .letter-date{
+    font-family:"Newsreader", serif; font-style: italic;
+    color: var(--ink); font-size: 10pt; margin-bottom: 4mm;
+  }
+  .letter-addr{
+    font-family:"Newsreader", serif; color: var(--ink);
+    font-size: 10pt; line-height:1.5; margin-bottom: 5mm;
+  }
+  .letter-addr .name{ font-weight: 500;}
+  .letter-subject{
+    font-family:"Newsreader", serif; font-style: italic;
+    font-size: 10pt; color: var(--forest);
+    margin-bottom: 4mm; padding-bottom: 2.5mm;
+    border-bottom: 1px solid var(--rule-2);
+  }
+  .letter-body{
+    font-family:"Newsreader", serif; font-size: 10pt; line-height: 1.55;
+    color: var(--ink-2);
+  }
+  .letter-body p{ margin: 0 0 .7em; }
+  .letter-body .salute{ font-size: 10.5pt; color: var(--ink); margin-bottom: 3mm;}
+  .letter-body .lede{
+    font-style: italic; color: var(--forest);
+    font-size: 11.5pt; line-height: 1.4;
+    border-left: 1px solid var(--leaf);
+    padding-left: 6mm; margin: 4mm 0;
+  }
+  .signature{ margin-top: 5mm; }
+  .sig-close{
+    font-family:"Newsreader", serif; font-size: 10.5pt;
+    color: var(--ink); margin-bottom: 2mm;
+  }
+  .sig-name{
+    font-family:"Newsreader", serif; font-size: 16pt;
+    color: var(--forest); font-style: italic;
+    letter-spacing: -.005em; margin-bottom: 2mm;
+  }
+  .sig-role{
+    font-family:"Newsreader", serif; font-style: italic;
+    font-size: 9.5pt; color: var(--ink-3); line-height:1.6;
+  }
+
+  /* ============================================================
+     CONTEXT / GENERIC
+     ============================================================ */
+  .lead-para{
+    font-family:"Newsreader", serif;
+    font-size: 13pt; line-height: 1.5;
+    color: var(--ink); letter-spacing: -.005em;
+    font-weight: 400; max-width: 160mm;
+  }
+  .lead-para em{ color: var(--forest); font-style:italic; }
+
+  .stat-grid{
+    display:grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+    border-top: 1px solid var(--forest); border-bottom: 1px solid var(--rule-2);
+    margin: 7mm 0;
+  }
+  .stat{ padding: 5mm 4mm 5mm 0; border-right: 1px solid var(--rule);}
+  .stat:last-child{ border-right:none; padding-right: 0;}
+  .stat .num{
+    font-family:"Newsreader", serif; font-weight: 400;
+    font-size: 28pt; line-height: 1; letter-spacing: -.02em; color: var(--forest);
+  }
+  .stat .num .unit{ color: var(--leaf); font-size: 17pt; font-style: italic; font-weight: 300;}
+  .stat .cap{
+    font-family:"Newsreader", serif; font-style: italic;
+    font-size: 9pt; color: var(--ink-3);
+    margin-top: 3mm; line-height:1.4;
+  }
+
+  .two-col{ display:grid; grid-template-columns: 1fr 1fr; gap: 10mm; }
+  .two-col p{ font-size: 10pt; line-height: 1.55; }
+
+  .sub-head{
+    font-family:"Newsreader", serif; font-style: italic;
+    font-size: 14pt; color: var(--forest);
+    margin: 5mm 0 3mm; font-weight: 400;
+  }
+  .sub-head::before{
+    content:""; display:inline-block; width:18px; height:1px;
+    background: var(--leaf); vertical-align: middle;
+    margin-right: 10px; transform: translateY(-3px);
+  }
+
+  .pull{
+    font-family:"Newsreader", serif; font-style: italic;
+    font-weight: 300; font-size: 15pt; line-height: 1.35;
+    color: var(--forest);
+    border-left: 1px solid var(--leaf);
+    padding: 2mm 0 2mm 7mm;
+    margin: 6mm 0; letter-spacing: -.005em;
+  }
+  .pull .attr{
+    display:block; margin-top: 3mm;
+    font-family:"Newsreader", serif; font-style:italic;
+    font-size: 9pt; color: var(--ink-3);
+  }
+
+  /* ============================================================
+     ARENA — WHAT IT IS
+     ============================================================ */
+  .hero-statement{
+    font-family:"Newsreader", serif;
+    font-size: 19pt; line-height: 1.3;
+    letter-spacing: -.005em; color: var(--ink); font-weight: 400;
+    max-width: 160mm;
+  }
+  .hero-statement em{ color: var(--forest); font-style: italic; font-weight: 400; }
+
+  .big-quote{
+    font-family:"Newsreader", serif; font-style: italic;
+    font-weight: 300;
+    font-size: 22pt; line-height: 1.25;
+    color: var(--forest); letter-spacing: -.01em;
+    padding: 4mm 0 4mm 10mm; border-left: 2px solid var(--leaf);
+    margin: 8mm 0; max-width: 160mm;
+  }
+  .big-quote em{ color: var(--leaf); font-style: italic; }
+
+  /* principle grid for page 4 */
+  .principle-grid{
+    display:grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; margin-top: 8mm;
+    border-top: 1px solid var(--forest);
+  }
+  .principle{
+    padding: 6mm 5mm 6mm 0;
+    border-right: 1px solid var(--rule);
+  }
+  .principle:last-child{ border-right:none; padding-right: 0;}
+  .principle + .principle{ padding-left: 5mm; }
+  .principle .p-k{
+    font-family:"Newsreader", serif; font-style: italic;
+    font-size: 9pt; color: var(--ink-3); margin-bottom: 4mm;
+    letter-spacing: .02em;
+  }
+  .principle .p-t{
+    font-family:"Newsreader", serif; font-size: 14pt;
+    line-height: 1.1; color: var(--forest);
+    margin-bottom: 4mm; letter-spacing: -.005em; font-weight: 400;
+  }
+  .principle .p-b{
+    font-family:"Newsreader", serif; font-size: 9.5pt;
+    line-height: 1.5; color: var(--ink-2);
+  }
+  .principle.accent .p-k{ color: var(--leaf); font-style: italic;}
+  .principle.accent .p-t{ color: var(--forest); font-style: italic;}
+
+  /* ============================================================
+     PAGE — WHAT HAPPENS IN THE ROOM (hero spread)
+     ============================================================ */
+  .room-hero{
+    display:grid; grid-template-columns: 1fr 1fr; gap: 0;
+    margin: 0 calc(-1 * var(--mx)) 10mm;
+    border-top: 1px solid var(--forest);
+    border-bottom: 1px solid var(--forest);
+  }
+  .room-col{ padding: 10mm 12mm; position:relative;}
+  .room-col + .room-col{ border-left: 1px solid var(--forest); }
+  .room-col.dark{ background: var(--forest); color: #F4EFE4;}
+  .room-col.dark .room-k{ color: var(--leaf); }
+  .room-col.dark .room-t{ color: #fff; }
+  .room-col.dark .room-item{ color: rgba(255,255,255,.88); border-color: rgba(255,255,255,.18); }
+  .room-col.dark .room-item::before{ background: var(--leaf); }
+
+  .room-k{
+    font-family:"Newsreader", serif; font-style: italic;
+    font-size: 10pt; color: var(--forest); margin-bottom: 3mm;
+  }
+  .room-t{
+    font-family:"Newsreader", serif; font-size: 17pt;
+    line-height: 1.2; letter-spacing: -.005em;
+    color: var(--ink); margin-bottom: 7mm; font-weight: 400;
+  }
+  .room-t em{ color: var(--leaf); font-style: italic; }
+  .room-item{
+    font-family:"Newsreader", serif; font-size: 11pt;
+    line-height: 1.45; color: var(--ink-2);
+    padding: 4mm 0 4mm 18px;
+    border-top: 1px solid var(--rule);
+    position:relative;
+  }
+  .room-item:first-of-type{ border-top: 1px solid var(--rule-2); }
+  .room-item::before{
+    content:""; position:absolute;
+    left: 0; top: 9mm;
+    width: 8px; height: 1px; background: var(--forest);
+  }
+
+  /* ============================================================
+     WHY THIS WORKS — card treatment
+     ============================================================ */
+  .why-card{
+    background: var(--paper-2);
+    padding: 7mm;
+    border-left: 2px solid var(--leaf);
+    margin: 2mm 0;
+  }
+  .why-card .why-lead{
+    font-family:"Newsreader", serif; font-style: italic;
+    font-size: 13pt; line-height: 1.3; color: var(--forest);
+    margin-bottom: 4mm; max-width: 160mm;
+  }
+  .why-card p{
+    font-family:"Newsreader", serif; font-size: 10pt;
+    line-height: 1.55; color: var(--ink-2);
+    max-width: 160mm;
+  }
+  .why-card p:last-child{ margin-bottom: 0;}
+
+  /* fit table */
+  .fit-table{
+    width:100%; border-collapse: collapse; margin-top: 2mm;
+  }
+  .fit-table th, .fit-table td{
+    text-align:left; vertical-align: top;
+    padding: 4mm 4mm 4mm 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 9.5pt; line-height: 1.5;
+    font-family:"Newsreader", serif;
+  }
+  .fit-table tr:first-child th, .fit-table tr:first-child td{
+    border-top: 1px solid var(--forest);
+  }
+  .fit-table th{
+    width: 30mm; font-weight: 500;
+    font-size: 10.5pt; font-style: italic;
+    color: var(--forest); padding-top: 5mm;
+  }
+  .fit-table td{ color: var(--ink-2); padding-left: 6mm;}
+  .fit-table td strong{ color: var(--forest); font-weight:500;}
+
+  /* ============================================================
+     TEAM — horizontal layout, no photos
+     ============================================================ */
+  .founder-block{
+    padding-bottom: 5mm; border-bottom: 1px solid var(--forest);
+    margin-bottom: 5mm;
+  }
+  .founder-head{
+    display:grid; grid-template-columns: 1fr auto; gap: 8mm;
+    align-items:baseline; margin-bottom: 5mm;
+  }
+  .bio-role-inline{
+    font-family:"Newsreader", serif; font-style: italic;
+    font-size: 10pt; color: var(--leaf);
+    margin-bottom: 2mm;
+  }
+  .bio-name{
+    font-family:"Newsreader", serif; font-size: 26pt;
+    line-height: 1; letter-spacing: -.015em;
+    color: var(--forest); font-weight: 400;
+  }
+  .bio-pedigree{
+    font-family:"Newsreader", serif; font-style: italic;
+    font-size: 10pt; color: var(--ink-3); line-height:1.5;
+    text-align:right; max-width: 85mm;
+  }
+  .bio-pedigree .bar{ color: var(--rule-2); margin: 0 .4em;}
+  .bio-body{
+    font-family:"Newsreader", serif;
+    font-size: 9.5pt; line-height: 1.55;
+    max-width: 170mm;
+  }
+  .bio-body p{ margin-bottom: .7em; }
+  .bio-body p:first-child{ margin-top: 0;}
+
+  .highlights{ margin-top: 2mm; }
+  .highlights .h-title{
+    font-family:"Newsreader", serif; font-style: italic;
+    font-size: 11pt; color: var(--forest);
+    margin-bottom: 4mm;
+  }
+  .highlights .h-title::before{
+    content:""; display:inline-block; width: 18px; height: 1px;
+    background: var(--leaf); vertical-align: middle;
+    margin-right: 10px; transform: translateY(-3px);
+  }
+  .highlights ul{
+    list-style: none; padding: 0; margin: 0;
+    columns: 2; column-gap: 10mm;
+  }
+  .highlights li{
+    font-family:"Newsreader", serif;
+    font-size: 8.8pt; line-height: 1.45;
+    padding-left: 16px; position:relative;
+    margin-bottom: 2mm; break-inside: avoid;
+    color: var(--ink-2);
+  }
+  .highlights li::before{
+    content:""; position:absolute; left:0; top: 10px;
+    width: 8px; height: 1px; background: var(--leaf);
+  }
+
+  /* Associates — horizontal rows, no photos */
+  .assoc-row{
+    padding: 3mm 0;
+    border-top: 1px solid var(--rule);
+  }
+  .assoc-row:first-of-type{ border-top: 1px solid var(--forest);}
+  .assoc-row:last-of-type{ border-bottom: 1px solid var(--rule);}
+
+  .assoc-head{
+    display:flex; justify-content:space-between; align-items:baseline;
+    margin-bottom: 3mm; gap: 8mm; flex-wrap:wrap;
+  }
+  .assoc-head-left .a-role{
+    font-family:"Newsreader", serif; font-style: italic;
+    font-size: 9.5pt; color: var(--leaf); margin-bottom: 1mm;
+  }
+  .assoc-head-left .a-name{
+    font-family:"Newsreader", serif; font-size: 16pt;
+    line-height: 1.05; letter-spacing: -.01em;
+    color: var(--forest); font-weight: 400;
+  }
+  .assoc-head-right{
+    font-family:"Newsreader", serif; font-style:italic;
+    font-size: 9pt; color: var(--ink-3);
+    line-height:1.45; text-align:right; max-width: 95mm;
+  }
+  .assoc-body{
+    font-family:"Newsreader", serif;
+    font-size: 8.5pt; line-height: 1.45;
+    max-width: 170mm;
+  }
+  .assoc-body p{ margin-bottom: .45em; }
+  .assoc-body p:first-child{ margin-top: 0;}
+
+  .team-close{
+    margin-top: 6mm; font-family:"Newsreader", serif;
+    font-style: italic; font-size: 10.5pt;
+    color: var(--forest); line-height:1.55;
+    max-width: 165mm;
+  }
+
+  /* ============================================================
+     NEXT STEPS
+     ============================================================ */
+  .steps{
+    display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 0;
+    margin: 8mm 0;
+  }
+  .step{
+    padding: 6mm 6mm 0 0;
+    border-top: 1px solid var(--forest);
+    position:relative;
+  }
+  .step + .step{ padding-left: 6mm; border-left: 1px solid var(--rule);}
+  .step .n{
+    font-family:"Newsreader", serif; font-style: italic; font-weight: 300;
+    font-size: 30pt; line-height: 1; color: var(--leaf); margin-bottom: 4mm;
+  }
+  .step .t{
+    font-family:"Newsreader", serif; font-size: 13pt;
+    line-height: 1.25; color: var(--forest); margin-bottom: 3mm; font-weight: 500;
+  }
+  .step p{
+    font-family:"Newsreader", serif;
+    font-size: 10pt; line-height: 1.55; margin:0; color: var(--ink-2);
+  }
+
+  .commercials{
+    background: var(--paper-2); padding: 8mm;
+    margin: 4mm 0 8mm;
+    border-left: 2px solid var(--leaf);
+  }
+  .commercials h3{
+    font-family:"Newsreader", serif; font-style: italic;
+    font-size: 12pt; color: var(--forest); margin-bottom: 3mm;
+    font-weight: 500;
+  }
+  .commercials p{
+    font-family:"Newsreader", serif; font-size: 10.5pt;
+    line-height: 1.6; color: var(--ink-2);
+    margin:0; max-width: 160mm;
+  }
+
+  /* ============================================================
+     PAGE — GREEN CONTACT (Let's talk)
+     ============================================================ */
+  .contact-page{
+    background: var(--forest); color: #F4EFE4;
+    padding: var(--my) var(--mx);
+  }
+  .contact-page .running-top,
+  .contact-page .running-bot{ color: rgba(244,239,228,.55); }
+  .contact-page .running-top .mark,
+  .contact-page .running-bot .folio{ color: var(--leaf); }
+
+  .contact-head{
+    display:flex; justify-content:space-between; align-items:flex-start;
+  }
+  .contact-filed{
+    font-family:"Newsreader", serif; font-style: italic;
+    font-size: 9pt; color: rgba(244,239,228,.7);
+    text-align:right; line-height: 1.75;
+  }
+
+  .contact-main{
+    margin-top: auto; margin-bottom: auto;
+    max-width: 160mm;
+  }
+  .contact-eyebrow{
+    font-family:"Newsreader", serif; font-style: italic;
+    font-size: 11pt; color: var(--leaf); margin-bottom: 10mm;
+  }
+  .contact-eyebrow::before{
+    content:""; display:inline-block; width: 24px; height:1px;
+    background: var(--leaf); vertical-align: middle; margin-right: 10px;
+    transform: translateY(-3px);
+  }
+  .contact-title{
+    font-family:"Newsreader", serif; font-weight: 400;
+    font-size: 54pt; line-height: 1; letter-spacing: -.025em;
+    color: #fff;
+  }
+  .contact-title em{ color: var(--leaf); font-style: italic; font-weight: 300;}
+  .contact-lede{
+    margin-top: 10mm;
+    font-family:"Newsreader", serif; font-size: 14pt;
+    line-height: 1.5; color: rgba(244,239,228,.88);
+    max-width: 140mm; font-weight: 400;
+  }
+
+  .contact-grid{
+    margin-top: 18mm;
+    display:grid; grid-template-columns: 1fr 1fr; gap: 10mm;
+    padding-top: 6mm; border-top: 1px solid rgba(255,255,255,.2);
+  }
+  .contact-grid .k{
+    font-family:"Newsreader", serif; font-style: italic;
+    font-size: 10pt; color: var(--leaf); margin-bottom: 3mm;
+  }
+  .contact-grid .v{
+    font-family:"Newsreader", serif; font-size: 14pt;
+    color: #fff; line-height: 1.35; font-weight: 500;
+  }
+  .contact-grid .v .sub{
+    display:block; font-weight: 400; font-style: italic;
+    font-size: 10pt; color: rgba(244,239,228,.7);
+    margin-top: 2mm;
+  }
+  .contact-grid .v a{ color: #fff; }
+  .contact-grid .v a.leaf{ color: var(--leaf); }
+
+  .contact-foot{
+    padding-top: 6mm; margin-top: 12mm;
+    border-top: 1px solid rgba(255,255,255,.18);
+    display:flex; justify-content:space-between; align-items:baseline;
+    font-family:"Newsreader", serif; font-style: italic;
+    font-size: 9pt; color: rgba(244,239,228,.65);
+  }
+  .contact-foot .v{ color: #fff; font-style: normal; font-weight:500;}
+
+  /* small confidentiality micro-type block */
+  .micro{
+    font-family:"Newsreader", serif; font-size: 8pt;
+    line-height: 1.55; color: var(--ink-3);
+    max-width: 165mm;
+    padding-top: 4mm; margin-top: 6mm;
+    border-top: 1px solid var(--rule);
+  }
+  .micro .label{
+    font-style: italic; color: var(--forest);
+    display:block; margin-bottom: 2mm; font-size: 8.5pt;
+  }
+  .micro p{ margin: 0 0 .5em; font-size: 8pt; color: var(--ink-3);}
+
+  /* print */
+  @media print{
+    body{ background:white; padding:0;}
+    .doc{ gap:0;}
+    .page{ box-shadow:none; margin:0; page-break-after: always; break-after: page;}
+    .page:last-child{ page-break-after: auto;}
+  }
+  @page{ size: A4; margin: 0; }
+</style>
+</head>
+<body data-cc-id="cc-1" style="cursor: crosshair;">
+
+<div class="doc" data-cc-id="cc-4">
+
+  <!-- ========================================================
+       PAGE 1 — COVER (full-bleed image)
+       ======================================================== -->
+  <section class="page cover" data-cc-id="cc-4">
+      <div class="cover-top">
+        <div class="wordmark on-dark">
+          <span class="logo" aria-hidden="true"></span>
+          <span class="name">BioQuant <em>IQ</em></span>
+        </div>
+        <div class="cover-filed">
+          <div><em>Document</em> <span class="v" data-cc-id="cc-1" style=""></span></div>
+          <div><em>Dated</em> <span class="v">20 April 2026</span></div>
+          <div><em>Confidential</em> <span class="v" data-cc-id="cc-2" style=""></span></div>
+        </div>
+      </div>
+
+      <div class="cover-photo">
+        <img src="assets/sprint-room.png" alt="The Arena Sprint environment">
+        <div class="caption">
+          <span data-cc-id="cc-3" style=""><br></span>
+          <span>BioQuant IQ · 2026</span>
+        </div>
+      </div>
+
+      <div class="cover-main">
+        <div class="cover-eyebrow" data-cc-id="cc-2" style="">Prepared for</div>
+        <div class="cover-client">
+          Teva
+          <span class="sub">Pharmaceuticals · R&amp;D India</span>
+        </div>
+        <div class="cover-rule"></div>
+        <div class="cover-title">
+          An Immersive Leadership Sprint —<br>
+          a <em>decision experience</em>, not a presentation.
+        </div>
+
+        <div class="cover-bottom">
+          <div data-cc-id="cc-4" style="text-align: left; letter-spacing: 0px;">
+            <span class="k" data-cc-id="cc-6" style="text-align: left; letter-spacing: 0px;">Issued by</span>
+            <span class="v" data-cc-id="cc-5" style="text-align: left; letter-spacing: 0px;">BioQuant IQ</span>
+            Manoj Kumar Mandelia, Founder
+          </div>
+          <div>
+            <span class="k">Issued to</span>
+            <span class="v">Dr. R. Sivasubramanian</span>
+            Head of R&amp;D, Teva India
+          </div>
+          <div>
+            <span class="k">Correspondence</span>
+            <span class="v">bioquantiq.ch</span>
+            letustalk@bioquantiq.ch
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- ========================================================
+       PAGE 2 — LETTER
+       ======================================================== -->
+  <section class="page" data-cc-id="cc-10">
+    <div class="running-top">
+      <span>BioQuant IQ · Teva R&amp;D Sprint Proposal</span>
+      <span class="mark" data-cc-id="cc-17" style="">I · Letter</span>
+    </div>
+
+    <div class="letter-head">
+      <div class="wordmark">
+        <span class="logo" aria-hidden="true"></span>
+        <span class="name">BioQuant <em>IQ</em></span>
+      </div>
+      <div class="letter-meta-right" data-cc-id="cc-15" contenteditable="true">
+        BioQuant IQ<br>
+        Arena · Echo<br>
+        <span class="v" data-cc-id="cc-16" style="">bioquantiq.ai</span></div>
+    </div>
+
+    <div class="letter-date" data-cc-id="cc-14">20 April 2026</div>
+
+    <div class="letter-addr" data-cc-id="cc-12">
+      <div class="name" data-cc-id="cc-13" style="">Dr. Rama Sivasubramanian</div>
+      Head of Research &amp; Development<br>
+      Teva Pharmaceuticals India<br>
+      Navi Mumbai
+    </div>
+
+    <div class="letter-subject" data-cc-id="cc-11">Re · Immersive Leadership Sprint — A Decision Experience</div>
+
+    <div class="letter-body">
+      <p class="salute" data-cc-id="cc-9">Dear Dr. Sivasubramanian,</p>
+
+      <p data-cc-id="cc-8">We have been watching what Teva’s R&amp;D organisation is building — and it is one of the more ambitious transitions in pharma right now. This proposal is not a capabilities document. It is a specific intent: to show what becomes visible when the lens shifts from strategy and data to the decisions your people actually make every day.</p>
+
+      <p data-cc-id="cc-7">Teva’s R&amp;D organisation in India sits at a distinctive inflection point. The global “Pivot to Growth” strategy is reshaping how the entire company operates — and the India R&amp;D centre, with its deep technical talent, regulatory track record, and growing role in the global pipeline, carries a disproportionate share of that transition. The question is not whether the strategy is right. The question is whether the decisions being made across functions, across levels, and across geographies are fully aligned with what the strategy demands.</p>
+
+      <p class="lede" data-cc-id="cc-6">That is the space we work in.</p>
+
+      <p data-cc-id="cc-5">Our immersive experience is designed to create a conversation on decision-making notes that shift performance. We do not bring frameworks, audits, or external benchmarks. We bring an immersive Sprint experience that uses your context, with all of you to surface patterns that no conventional diagnostic can reach.</p>
+
+      <p>In the pages that follow, you will find a recognition of Teva’s R&amp;D journey, an outline of the Sprint experience we propose, and an introduction to the team that would work alongside yours.</p>
+
+      <p data-cc-id="cc-1" style="">The entry point is one Sprint. The experience speaks for itself, and the conversation that follows is where real value begins.</p>
+
+      <p data-cc-id="cc-2" style="">We look forward to earning the opportunity.</p>
+
+      <div class="signature">
+        <div class="sig-close" data-cc-id="cc-3" style="">Warm regards,</div>
+        <div class="sig-name" data-cc-id="cc-4" style="font-size: 14px;"><span style="font-style: normal; font-size: 14px;">Manoj Kumar Mandelia</span></div>
+        <div class="sig-role" data-cc-id="cc-5" style="">
+          Founder — BioQuant IQ · Arena · Echo<br>
+          mkmandelia@bioquantiq.ch
+        </div>
+      </div>
+    </div>
+
+    <div class="running-bot">
+      <span>BioQuant IQ</span>
+      <span class="folio">02<span class="sep">/</span>09</span>
+      <span>Arena · Sprint Proposal</span>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       PAGE 3 — CONTEXT
+       ======================================================== -->
+  <section class="page" data-cc-id="cc-10">
+    <div class="running-top">
+      <span>BioQuant IQ · Teva R&amp;D Sprint Proposal</span>
+      <span class="mark">II · Context</span>
+    </div>
+
+    <div style="margin-top: 10mm;"></div>
+
+    <div class="section-head">
+      <div class="section-num">02</div>
+      <div>
+        <div class="section-kicker" data-cc-id="cc-6" style="">Teva Pharmaceuticals</div>
+        <div class="section-title">An R&amp;D organisation<br>in transformation.</div>
+      </div>
+      <div class="section-kicker">Context</div>
+    </div>
+
+    <p class="lead-para" style="font-size: 11.5pt;">
+      Only a few pharmaceutical companies in the world are attempting what Teva is attempting right now: a <em>fundamental reinvention of identity</em> — from the world’s largest generics company to a global biopharmaceutical leader — while continuing to operate one of the most complex manufacturing and distribution networks in the industry.
+    </p>
+
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="num">$3.1<span class="unit">B</span></div>
+        <div class="cap">Innovative portfolio — AUSTEDO, AJOVY, UZEDY — in 2025, up 35% YoY</div>
+      </div>
+      <div class="stat" data-cc-id="cc-7" style="margin: 0px 10px 0px 0px; padding: 18.8976px 15.1181px 18.8976px 15px;">
+        <div class="num">9<span class="unit">Q</span></div>
+        <div class="cap">Consecutive quarters of growth under the “Pivot to Growth” strategy</div>
+      </div>
+      <div class="stat" data-cc-id="cc-9">
+        <div class="num" data-cc-id="cc-8" style="">$1<span class="unit">B+</span></div>
+        <div class="cap">R&amp;D investment crossed in 2025, rebalancing toward higher-risk science</div>
+      </div>
+    </div>
+
+    <div class="two-col" style="gap: 8mm;">
+      <div>
+        <p style="font-size: 9.5pt; line-height: 1.5; text-align: justify;" data-cc-id="cc-11">The momentum is real. Nine consecutive quarters of growth under CEO Richard Francis’s “Pivot to Growth” strategy. An innovative portfolio — AUSTEDO, AJOVY, UZEDY — that reached $3.1 billion in 2025, growing 35% year-over-year. A late-stage pipeline anchored by duvakitug with Sanofi and Blackstone, olanzapine LAI approaching approval, and a stated ambition to build a $5 billion-plus innovative medicines franchise by 2030.</p>
+        <p style="font-size: 9.5pt; line-height: 1.5; text-align: justify;" data-cc-id="cc-12">R&amp;D investment crossed $1 billion in 2025, with the portfolio deliberately rebalancing toward higher-risk, higher-reward science.</p>
+      </div>
+      <div>
+        <div class="sub-head" style="margin-top:0;">Teva India’s role</div>
+        <p style="font-size: 9.5pt; line-height: 1.5; text-align: justify;" data-cc-id="cc-13">India is central to this transformation. Operating across nine legal entities with over 3,500 employees, Teva India is the largest Israeli company operating in the country. Its R&amp;D capabilities span active pharmaceutical ingredient development, pharmaceutical formulation, clinical research, and global stability testing.</p>
+        <p style="font-size: 9.5pt; line-height: 1.5; text-align: justify;" data-cc-id="cc-14">The clinical facilities adhere to cGLP and cGCP standards and carry a strong multi-agency regulatory inspection record. For over 17 years, Teva India has served as both a manufacturing powerhouse and an increasingly significant contributor to the global R&amp;D pipeline.</p>
+      </div>
+    </div>
+
+    <p style="margin-top: 3mm; font-size: 9.5pt; line-height: 1.5;" data-cc-id="cc-15">Under the leadership of Dr. Rama Sivasubramanian, the India R&amp;D centre brings deep expertise in model-informed drug discovery, clinical development across all phases, and regulatory submissions to global agencies. This combination of scientific depth, operational scale, and regulatory credibility positions the India centre as a <strong>critical node in Teva’s global innovation architecture</strong>.</p>
+
+    <div class="pull" style="margin-top:2mm; font-size: 12.5pt; padding: 1mm 0 1mm 6mm;">
+      The transformation Teva is navigating is not incremental. It requires the entire organisation — global, regional, and local — to make decisions differently.
+      <span class="attr">That is both the ambition and the challenge.</span>
+    </div>
+
+    <div class="running-bot">
+      <span>BioQuant IQ</span>
+      <span class="folio">03<span class="sep">/</span>09</span>
+      <span>Arena · Sprint Proposal</span>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       PAGE 4 — ARENA: What it is + what happens in the room
+       ======================================================== -->
+  <section class="page">
+    <div class="running-top">
+      <span>BioQuant IQ · Teva R&amp;D Sprint Proposal</span>
+      <span class="mark">III · The Arena Experience</span>
+    </div>
+
+    <div style="margin-top: 10mm;"></div>
+
+    <div class="section-head">
+      <div class="section-num">03</div>
+      <div>
+        <div class="section-kicker">The Arena Experience</div>
+        <div class="section-title">An immersive leadership Sprint —<br>built for Teva R&amp;D.</div>
+      </div>
+      <div class="section-kicker">What it is</div>
+    </div>
+
+    <div class="section-kicker-lead">What it is</div>
+    <p class="hero-statement">
+      Arena is a <em>Decision Intelligence Experience</em> that compresses your organisation into a controlled, high-pressure Sprint. Every participant navigates real trade-offs using your actual workflows, incentives, constraints, and decision paths.
+    </p>
+
+    <div class="big-quote">
+      Every choice becomes a data point.<br>
+      Every pattern becomes visible.
+    </div>
+
+    <p style="font-size: 11pt; line-height: 1.6; max-width: 165mm;">
+      This is not a presentation. Not a case study. Not external frameworks imposed from the outside. It is <em>your organisation, made visible to itself</em> — in a way that no other engagement could achieve.
+    </p>
+
+    <div class="principle-grid">
+      <div class="principle">
+        <div class="p-k">Not&nbsp;·&nbsp;01</div>
+        <div class="p-t">A presentation</div>
+        <div class="p-b">Nothing is shown <em>to</em> your team — everything emerges <em>from</em> them.</div>
+      </div>
+      <div class="principle">
+        <div class="p-k">Not&nbsp;·&nbsp;02</div>
+        <div class="p-t">A case study</div>
+        <div class="p-b">The scenarios are yours. The constraints are yours. The decisions are yours.</div>
+      </div>
+      <div class="principle">
+        <div class="p-k">Not&nbsp;·&nbsp;03</div>
+        <div class="p-t">An external framework</div>
+        <div class="p-b">No imported models, no benchmarks, no playbook. Just your organisation, observed.</div>
+      </div>
+      <div class="principle accent">
+        <div class="p-k">But&nbsp;·&nbsp;instead</div>
+        <div class="p-t">A mirror</div>
+        <div class="p-b">Your leadership team sees how it actually decides under pressure — <em>for the first time</em>.</div>
+      </div>
+    </div>
+
+    <div class="running-bot">
+      <span>BioQuant IQ</span>
+      <span class="folio">04<span class="sep">/</span>09</span>
+      <span>Arena · Sprint Proposal</span>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       PAGE 5 — WHAT HAPPENS IN THE ROOM
+       ======================================================== -->
+  <section class="page">
+    <div class="running-top">
+      <span>BioQuant IQ · Teva R&amp;D Sprint Proposal</span>
+      <span class="mark">III · The Arena Experience · cont’d</span>
+    </div>
+
+    <div style="margin-top: 10mm;"></div>
+
+    <div class="section-head">
+      <div class="section-num">03<span style="font-size:.55em; color:var(--ink-3); font-style:italic;">.2</span></div>
+      <div>
+        <div class="section-kicker">The Arena Experience · continued</div>
+        <div class="section-title">What happens<br>in the room.</div>
+      </div>
+      <div class="section-kicker">Inside the Sprint</div>
+    </div>
+
+    <div class="room-hero">
+      <div class="room-col">
+        <div class="room-k">Participants navigate</div>
+        <div class="room-t">Real <em>scenarios</em>,<br>not case studies.</div>
+        <div class="room-item">Competing priorities across functions.</div>
+        <div class="room-item">Trade-offs between investment, cost, growth, margin, and speed.</div>
+        <div class="room-item">Decisions under incomplete information.</div>
+        <div class="room-item">Alignment vs. execution breakdowns.</div>
+      </div>
+      <div class="room-col dark">
+        <div class="room-k">We focus on</div>
+        <div class="room-t">The <em>evidence</em><br>underneath.</div>
+        <div class="room-item">Where alignment breaks.</div>
+        <div class="room-item">Where confidence exceeds data.</div>
+        <div class="room-item">Where information gets lost between levels and functions.</div>
+        <div class="room-item">Where value quietly leaks.</div>
+      </div>
+    </div>
+
+    <p style="font-size: 10.5pt; line-height: 1.55; max-width: 165mm;">
+      Most workshops deliver content, share frameworks, and create temporary alignment. Arena does something else entirely: it makes your organisation <em>observable to itself</em>.
+    </p>
+
+    <p style="font-size: 10pt; line-height: 1.55; max-width: 165mm;">
+      The evidence comes from your people, your decisions, your context. There is nothing to resist, nothing to dismiss. The output is not a report — it is <strong>owned Discovery</strong>. One note on what <em>will not</em> happen in this Sprint. We will not tell your team what their decisions should have been. We will not benchmark them against another company. We will not produce a scorecard or a performance rating. What we will do is create the conditions for your team to see its own decision patterns — clearly, without judgement, and for the first time. <strong>The value is not in our interpretation. The value is in their recognition.</strong>
+    </p>
+
+    <div class="running-bot">
+      <span>BioQuant IQ</span>
+      <span class="folio">05<span class="sep">/</span>09</span>
+      <span>Arena · Sprint Proposal</span>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       PAGE 6 — FIT + WHY THIS WORKS
+       ======================================================== -->
+  <section class="page">
+    <div class="running-top">
+      <span>BioQuant IQ · Teva R&amp;D Sprint Proposal</span>
+      <span class="mark">III · The Arena Experience · cont’d</span>
+    </div>
+
+    <div style="margin-top: 10mm;"></div>
+
+    <div class="section-head">
+      <div class="section-num">03<span style="font-size:.55em; color:var(--ink-3); font-style:italic;">.3</span></div>
+      <div>
+        <div class="section-kicker">The Arena Experience · continued</div>
+        <div class="section-title">How it fits your event —<br>and why this works.</div>
+      </div>
+      <div class="section-kicker">Format &amp; rationale</div>
+    </div>
+
+    <div class="section-kicker-lead">How it fits your event</div>
+    <table class="fit-table">
+      <tbody><tr><th>Duration</th><td>2–4 hours. Fits within an offsite or leadership retreat agenda.</td></tr>
+      <tr><th>Participants</th><td>R&amp;D leadership team + selected cross-functional partners (commercial, regulatory, finance).</td></tr>
+      <tr><th>Levels</th><td>Can be run at local, regional, and global levels — with each level’s output becoming the input for the next.</td></tr>
+      <tr><th>Structure</th><td>Rapid immersion → Decision rounds under pressure → Live capture of patterns → Structured debrief <strong>(System / People / System × People)</strong>.</td></tr>
+      <tr><th>Output</th><td>Actionable Discoveries. Clarity on decision nodes. Shared understanding across functions. A sharper lens on where portfolio value is leaking — and where it can be recovered.</td></tr>
+      <tr><th>Confidentiality</th><td>All Sprint data remains within your organisation. We do not retain, train on, or share participant data.</td></tr>
+    </tbody></table>
+
+    <div class="section-kicker-lead" style="margin-top: 10mm;">Why this works</div>
+    <div class="why-card">
+      <div class="why-lead">
+        Most events create energy in the room. Very few create shift <em>after the room.</em>
+      </div>
+      <p>Arena is designed for exactly that moment — when leadership teams are already gathered, when reflection is possible, when alignment is expected. It converts that moment into something far more powerful: a shared, evidence-backed understanding of how the organisation actually works under pressure.</p>
+      <p style="color:var(--forest); font-style: italic;">If your event is meant to do more than inspire — if it is meant to <strong>shift how leaders actually decide and execute</strong> — then this is built exactly for that moment.</p>
+    </div>
+
+    <div class="running-bot">
+      <span>BioQuant IQ</span>
+      <span class="folio">06<span class="sep">/</span>09</span>
+      <span>Arena · Sprint Proposal</span>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       PAGE 7 — FOUNDER (horizontal, no photo)
+       ======================================================== -->
+  <section class="page">
+    <div class="running-top">
+      <span>BioQuant IQ · Teva R&amp;D Sprint Proposal</span>
+      <span class="mark">IV · The Team</span>
+    </div>
+
+    <div style="margin-top: 10mm;"></div>
+
+    <div class="section-head">
+      <div class="section-num">04</div>
+      <div>
+        <div class="section-kicker">The Team</div>
+        <div class="section-title">The people who would<br>work alongside yours.</div>
+      </div>
+      <div class="section-kicker">Founder</div>
+    </div>
+
+    <div class="founder-block">
+      <div class="bio-role-inline">Founder — BioQuant IQ · Arena · Echo</div>
+      <div class="founder-head">
+        <div class="bio-name">Manoj Kumar Mandelia</div>
+        <div class="bio-pedigree">
+          IIT Kharagpur <span class="bar">│</span> McKinsey <span class="bar">│</span> Abbott<br>
+          Board Member — Switzerland &amp; Europe
+        </div>
+      </div>
+
+      <div class="bio-body">
+        <p>For the last 15+ years I have lived at the intersection of science, strategy, and people — across 20+ countries, across every level of the organisation, and across both sides of the table: <em>boardroom and frontline</em>.</p>
+
+        <p>My foundation is in biotechnology and biochemical engineering at IIT Kharagpur. I then sharpened structured problem-solving at McKinsey before moving into progressively senior operating roles at Abbott, where I led cross-functional programmes in R&amp;D, commercial excellence, portfolio strategy, P&amp;L ownership, margin architecture, and large-scale organisational transformation in the life-sciences, diagnostics, medical devices, and in-vitro diagnostics sectors.</p>
+
+        <p>I have sat as an executive team member inside a Fortune 500 healthcare company and as a strategic advisor to private equity, investment banks, and consulting firms evaluating life-sciences assets. I have seen board conversations, management consulting decks, scientific breakthroughs, and the messy reality of execution — all at the same time.</p>
+
+        <p>What never changed, no matter the role or the country, was one observation: the gap between strategy and execution is almost never a knowledge problem. It is a <strong>decision problem</strong>. The very structures we build to drive performance are the same structures that quietly constrain it. That insight is now BioQuant IQ — a venture built to make the <strong>System × People interaction</strong> observable, measurable, and improvable in real time.</p>
+      </div>
+    </div>
+
+    <div class="highlights">
+      <div class="h-title">Experience highlights</div>
+      <ul>
+        <li>Designed and facilitated 30+ immersive leadership Sprints for leadership teams and their direct reports across 20+ countries — surfacing decision patterns that conventional diagnostics never reach.</li>
+        <li>Operated as both operator and advisor: inside the boardroom of a global healthcare leader and alongside private equity and investment banking teams stress-testing life-sciences assets.</li>
+        <li>Deep operator lens in pharma, diagnostics, medical devices, in-vitro diagnostics, CDMO decisions, go-to-market, and margin optimisation — grounded in real P&amp;L accountability.</li>
+        <li>Rare combination of scientific and engineering rigour, top-tier consulting discipline, and hands-on execution inside real constraints, real politics, and real timelines.</li>
+        <li>Since mid-2025, supported 100+ advisory engagements with consulting firms, PE houses, investment banks, and corporate leaders — always hypothesis-driven and rooted in domain depth.</li>
+      </ul>
+    </div>
+
+    <div class="running-bot">
+      <span>BioQuant IQ</span>
+      <span class="folio">07<span class="sep">/</span>09</span>
+      <span>Arena · Sprint Proposal</span>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       PAGE 8 — ASSOCIATES (horizontal rows, no photos)
+       ======================================================== -->
+  <section class="page">
+    <div class="running-top">
+      <span>BioQuant IQ · Teva R&amp;D Sprint Proposal</span>
+      <span class="mark">IV · The Team · cont’d</span>
+    </div>
+
+    <div style="margin-top: 8mm;"></div>
+
+    <div class="section-head" style="margin-bottom: 5mm;">
+      <div class="section-num">04<span style="font-size:.55em; color:var(--ink-3); font-style:italic;">.2</span></div>
+      <div>
+        <div class="section-kicker">The Team · continued</div>
+        <div class="section-title">Technology, data,<br>strategy.</div>
+      </div>
+      <div class="section-kicker">The Engagement Team</div>
+    </div>
+
+    <div class="assoc-row" style="border-top: 1px solid var(--forest);">
+      <div class="assoc-head">
+        <div class="assoc-head-left">
+          <div class="a-role">Head of Tech · BioQuant IQ</div>
+          <div class="a-name">Shobhit Singhal</div>
+        </div>
+        <div class="assoc-head-right">
+          Technology &amp; Product Leadership<br>
+          IIT Kharagpur · ChakraHQ · PhonePe · InMobi
+        </div>
+      </div>
+      <div class="assoc-body">
+        <p>Shobhit brings over a decade of experience building and scaling technology products from early concept to production-grade operation. As Director at ChakraHQ, he has built and operated B2B SaaS platforms serving over 1,000 businesses, processing millions of requests daily across industries and geographies.</p>
+        <p>Before ChakraHQ, he held product and engineering leadership roles at PhonePe (launching their insurance business line) and InMobi. As Co-Founder of PaperToStone.com, he built and led a 27-member team, raised $1M in venture capital, and scaled the platform to $8M in GMV — managing product, engineering, marketing, and operations end-to-end.</p>
+        <p>His foundation is in electrical engineering from       IIT Kharagpur, and his career spans product management, full-stack engineering, and founder-level decision-making under real constraints. He brings the technical rigour, product thinking, and operational pragmatism that Arena’s platform demands.</p>
+      </div>
+    </div>
+
+    <div class="assoc-row">
+      <div class="assoc-head">
+        <div class="assoc-head-left">
+          <div class="a-role">Associate · BioQuant IQ</div>
+          <div class="a-name">Pragya Mittal</div>
+        </div>
+        <div class="assoc-head-right">
+          Commercial Performance &amp; Data Systems<br>
+          Abbott · ICICI · IIM Visakhapatnam
+        </div>
+      </div>
+      <div class="assoc-body">
+        <p>Pragya operates at the intersection of data systems and commercial execution. Across India and the Middle East, she has worked with leadership teams, cross-functional operations, and field forces to solve real business problems using data as the intervention — translating what the numbers are actually saying into decisions that teams can act on.</p>
+        <p>She designed and operationalised commercial performance systems for a 200+ field force across 8 Gulf and Levant markets, translating strategy into measurable execution at scale. She built business intelligence infrastructure from scratch — automated reporting frameworks, executive-level dashboards, and forecast models — delivering commercial insights to senior leadership across multiple geographies.</p>
+        <p>Her background in pharma and BFSI, combined with her hands-on experience building the data narratives that move decisions forward when complexity makes them stall, makes her a natural fit for the analytical backbone of Arena’s Sprint architecture.</p>
+      </div>
+    </div>
+
+    <div class="assoc-row">
+      <div class="assoc-head">
+        <div class="assoc-head-left">
+          <div class="a-role">Associate · BioQuant IQ</div>
+          <div class="a-name">Mohit Mella</div>
+        </div>
+        <div class="assoc-head-right">
+          Strategy, Policy &amp; Stakeholder Engagement<br>
+          INSEAD (Incoming) · Christ University · FIITJEE
+        </div>
+      </div>
+      <div class="assoc-body">
+        <p>Mohit brings an unique combination of strategic advisory, government policy experience, and stakeholder engagement at scale. As a Consultant with the Government of Andhra Pradesh’s Ministry of Tourism, he co-developed state tourism policy as part of an 8-member strategic team reporting directly to the Special Chief Secretary (IAS) and Managing Director of Tourism.</p>
+        <p>He represented the Government of Andhra Pradesh at the World Travel Market in London as part of a three-member delegation, forging partnerships with 12 international operators. He has conceptualised and launched India’s first Driver-cum-Guide tourism programme through a partnership with Rapido, designing the pilot framework, training curriculum, and stakeholder onboarding for 500+ drivers.</p>
+        <p>An incoming INSEAD candidate, Mohit has won 8+ national and international case competitions and led strategy and ideation at an EdTech startup incubated by 100x VC. He brings fresh strategic thinking, structured communication, and the ability to operate across complex stakeholder environments.</p>
+      </div>
+    </div>
+
+    <div class="running-bot">
+      <span>BioQuant IQ</span>
+      <span class="folio">08<span class="sep">/</span>09</span>
+      <span>Arena · Sprint Proposal</span>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       PAGE 9 — NEXT STEPS (cream) — ends before green
+       ======================================================== -->
+  <section class="page">
+    <div class="running-top">
+      <span>BioQuant IQ · Teva R&amp;D Sprint Proposal</span>
+      <span class="mark">V · Next Steps</span>
+    </div>
+
+    <div style="margin-top: 10mm;"></div>
+
+    <div class="section-head">
+      <div class="section-num">05</div>
+      <div>
+        <div class="section-kicker">Next Steps</div>
+        <div class="section-title">One Sprint. No decks.<br>Just the experience.</div>
+      </div>
+      <div class="section-kicker">A proposed path</div>
+    </div>
+
+    <p class="lead-para">
+      The entry point is <em>one Sprint</em>. No decks. No long proposal cycles. Just the experience — and the conversation that follows. We propose the following path forward:
+    </p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="n">i</div>
+        <div class="t">A brief introductory conversation.</div>
+        <p>To understand your specific context, priorities, and the leadership moment you are navigating.</p>
+      </div>
+      <div class="step">
+        <div class="n">ii</div>
+        <div class="t">A live demonstration of the Arena Sprint.</div>
+        <p>So you can see exactly what your leadership team would experience — before any commitment is made.</p>
+      </div>
+      <div class="step">
+        <div class="n">iii</div>
+        <div class="t">A scoping conversation.</div>
+        <p>To tailor the Sprint to your organisation’s structure, decision landscape, and desired outcomes.</p>
+      </div>
+    </div>
+
+    <div class="commercials">
+      <h3>On commercials</h3>
+      <p>We have intentionally not included commercial terms in this proposal. Our belief is that the right conversation about investment follows from a shared understanding of impact. Once we are able to walk you through a live demonstration and understand the specific needs and scale of the engagement required to create meaningful impact for Teva R&amp;D, we will present a <em>transparent commercial framework</em> tailored to your context.</p>
+    </div>
+
+    <div class="micro">
+      <span class="label">Confidentiality</span>
+      <p>This document has been prepared by BioQuant IQ exclusively for Dr. Rama Sivasubramanian and the Research &amp; Development leadership at Teva Pharmaceuticals India. It is shared in confidence and for discussion purposes only. The contents — including the approach, methodology, competitive positioning, and team information — are proprietary to BioQuant IQ and may not be reproduced, distributed, or disclosed to any third party without prior written consent. All references to Teva Pharmaceuticals are based solely on publicly available information; no proprietary Teva data has been accessed or used in its preparation.</p>
+      <p style="color:var(--ink-3); font-style:italic;">© 2026 BioQuant IQ · All rights reserved · Document № ARN-26/04</p>
+    </div>
+
+    <div class="running-bot">
+      <span>BioQuant IQ</span>
+      <span class="folio">09<span class="sep">/</span>09</span>
+      <span>Arena · Sprint Proposal</span>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       PAGE 10 — GREEN CONTACT (Let's talk) — matching cover
+       ======================================================== -->
+  <section class="page contact-page">
+    <div class="contact-head">
+      <div class="wordmark on-dark">
+        <span class="logo" aria-hidden="true"></span>
+        <span class="name">BioQuant <em>IQ</em></span>
+      </div>
+      <div class="contact-filed">
+        <em>Document</em> № ARN-26/04<br>
+        <em>Dated</em> 20 April 2026
+      </div>
+    </div>
+
+    <div class="contact-main">
+      <div class="contact-eyebrow">The conversation begins here</div>
+      <div class="contact-title">
+        Let us <em>talk.</em>
+      </div>
+      <div class="contact-lede">
+        The experience speaks for itself, and the conversation that follows is where real value begins. We look forward to earning the opportunity.
+      </div>
+
+      <div class="contact-grid">
+        <div>
+          <div class="k">Primary contact</div>
+          <div class="v">
+            Manoj Kumar Mandelia
+            <span class="sub">Founder — BioQuant IQ · Arena · Echo</span>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div class="k">Correspondence</div>
+          <div class="v">
+            <a href="mailto:letustalk@bioquantiq.ch">letustalk@bioquantiq.ch</a>
+            <span class="sub"><a class="leaf" href="https://arena.bioquantiq.ch">arena.bioquantiq.ch</a></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-foot">
+      <em>© 2026 BioQuant IQ</em>
+      <span class="v">Arena · Echo</span>
+      <em>Confidential — Draft</em>
+    </div>
+  </section>
+
+</div>
+
+
+</body></html>
